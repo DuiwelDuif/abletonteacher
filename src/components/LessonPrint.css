@@ -1,0 +1,138 @@
+.lesson-print-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.print-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-xl);
+}
+
+.print-content {
+  background: white;
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.print-header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  padding-bottom: var(--spacing-xl);
+  border-bottom: 2px solid var(--border-medium);
+}
+
+.print-header h1 {
+  color: var(--accent-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.print-header h2 {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.print-date {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.print-section {
+  margin-bottom: var(--spacing-2xl);
+  page-break-inside: avoid;
+}
+
+.print-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-lg);
+  color: var(--accent-secondary);
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: var(--spacing-sm);
+}
+
+.reflection-block {
+  margin-bottom: var(--spacing-lg);
+}
+
+.reflection-block h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-primary);
+}
+
+.reflection-block p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-left: var(--spacing-md);
+}
+
+.topic-list {
+  margin-bottom: var(--spacing-md);
+}
+
+.topic-list h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+  color: var(--accent-primary);
+}
+
+.topic-list ul {
+  margin-left: var(--spacing-xl);
+  color: var(--text-secondary);
+}
+
+.topic-list li {
+  margin-bottom: var(--spacing-xs);
+}
+
+.student-print-block {
+  margin-bottom: var(--spacing-xl);
+  page-break-inside: avoid;
+}
+
+.student-print-block h4 {
+  font-size: 1.125rem;
+  margin-bottom: var(--spacing-md);
+  color: var(--accent-primary);
+}
+
+.subject-print-block {
+  margin-bottom: var(--spacing-md);
+  margin-left: var(--spacing-md);
+}
+
+.subject-print-block strong {
+  color: var(--text-primary);
+}
+
+.level-badge {
+  color: var(--accent-secondary);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.subject-print-block p {
+  color: var(--text-secondary);
+  margin-top: var(--spacing-xs);
+  margin-left: var(--spacing-md);
+  line-height: 1.5;
+}
+
+@media print {
+  .print-content {
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .print-section {
+    page-break-inside: avoid;
+  }
+
+  .student-print-block {
+    page-break-inside: avoid;
+  }
+}

@@ -1,0 +1,245 @@
+:root {
+  /* ADHD-friendly color palette - soft blues and greens, calming, high contrast */
+  --bg-primary: #f0f4f8;           /* Soft blue-grey background */
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e0e8f0;          /* Light blue-grey */
+  --bg-hover: #d4dfe9;
+  
+  --text-primary: #1a2332;         /* Very dark blue-grey (softer than black) */
+  --text-secondary: #4a5568;       /* Medium grey */
+  --text-tertiary: #718096;        /* Light grey */
+  
+  --accent-primary: #5fa6a6;       /* Soft teal-green */
+  --accent-secondary: #4a8585;     /* Medium teal */
+  --accent-success: #6bbc8c;       /* Soft sage green */
+  --accent-warning: #e8b563;       /* Soft gold */
+  --accent-danger: #d97373;        /* Soft coral red */
+  --accent-info: #7ca8d4;          /* Soft sky blue */
+  
+  --border-light: #c5d4e3;
+  --border-medium: #9fb3c8;
+  
+  --shadow-sm: 0 2px 4px rgba(26, 35, 50, 0.08);
+  --shadow-md: 0 4px 12px rgba(26, 35, 50, 0.12);
+  --shadow-lg: 0 8px 24px rgba(26, 35, 50, 0.16);
+  
+  --radius-sm: 8px;                /* Slightly larger for better definition */
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  
+  --spacing-xs: 0.375rem;          /* Slightly larger */
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1.25rem;           /* More generous spacing */
+  --spacing-lg: 2rem;
+  --spacing-xl: 2.5rem;
+  --spacing-2xl: 3.5rem;
+  
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  --transition-quick: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 18px;                    /* Larger base size */
+  line-height: 1.7;                   /* More line height for easier reading */
+  font-weight: 400;
+  letter-spacing: 0.01em;             /* Better letter spacing */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography - Clear hierarchy with consistent patterns */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;                   /* Bold instead of serif weight */
+  line-height: 1.3;
+  margin: 0;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;          /* UPPERCASE for headers */
+  color: var(--text-primary);
+}
+
+h1 { 
+  font-size: 2rem;                    /* Slightly smaller, more readable */
+  letter-spacing: 0.02em;
+}
+h2 { 
+  font-size: 1.5rem; 
+  letter-spacing: 0.03em;
+}
+h3 { 
+  font-size: 1.25rem; 
+  letter-spacing: 0.04em;
+}
+h4 { 
+  font-size: 1.125rem; 
+  letter-spacing: 0.04em;
+}
+
+/* Buttons - Clear, defined, easy to identify */
+button {
+  font-family: var(--font-body);
+  font-weight: 600;                   /* Bolder for clarity */
+  font-size: 1rem;
+  border: 2px solid transparent;      /* Clear boundary */
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-quick);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  position: relative;
+  overflow: hidden;
+  padding: var(--spacing-sm) var(--spacing-md);
+  letter-spacing: 0.03em;             /* Better letter spacing */
+  text-transform: uppercase;          /* UPPERCASE for buttons */
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:disabled::before {
+  display: none;
+}
+
+/* Form elements - Strong boundaries and clear focus */
+input, textarea, select {
+  font-family: var(--font-body);
+  font-size: 1.125rem;                /* Larger for easier reading */
+  border: 3px solid var(--border-medium);  /* Thicker border */
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-md) var(--spacing-lg);  /* More padding */
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: all var(--transition-quick);
+  width: 100%;
+  line-height: 1.5;
+}
+
+input:hover, textarea:hover, select:hover {
+  border-color: var(--accent-primary);
+  background: #fafbfc;                /* Subtle highlight on hover */
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 4px rgba(44, 122, 123, 0.2);  /* Stronger focus ring */
+  transform: translateY(-1px);
+  background: var(--bg-secondary);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-tertiary);
+  opacity: 0.7;
+  text-transform: uppercase;          /* UPPERCASE placeholders */
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;                  /* Taller minimum */
+  line-height: 1.7;
+}
+
+/* Lists */
+ul, ol {
+  padding-left: 1.5rem;
+}
+
+/* Links */
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color var(--transition-quick);
+}
+
+a:hover {
+  color: var(--accent-secondary);
+  text-decoration: underline;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-primary);
+  color: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: 6px;
+  border: 2px solid var(--bg-tertiary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-in {
+  animation: fadeIn 0.3s ease-out;
+}
